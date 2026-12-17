@@ -1,0 +1,5 @@
+Bits: 12 | Checks:     52 | Median time: 0.0132 ms
+Bits: 20 | Checks:   1008 | Median time: 0.1696 ms
+Bits: 27 | Checks:  10006 | Median time: 1.8155 ms
+Bits: 34 | Checks: 100002 | Median time: 18.8585 ms
+Results saved to benchmark_results.csv

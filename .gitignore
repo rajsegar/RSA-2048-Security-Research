@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.pem
+*.key
+*.p12
+*.pfx
+.vscode/
+.ipynb_checkpoints/

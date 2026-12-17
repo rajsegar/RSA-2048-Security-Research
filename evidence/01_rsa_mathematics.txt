@@ -1,0 +1,12 @@
+RSA Mathematics Laboratory
+--------------------------
+Prime p: 61
+Prime q: 53
+Modulus: 3233
+Totient: 3120
+Public exponent: 17
+Private exponent: 2753
+Original message: 65
+Encrypted message: 2790
+Decrypted message: 65
+Validation: PASSED
