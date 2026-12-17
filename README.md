@@ -1,66 +1,62 @@
 # RSA-2048 Security Research
 
-![Python](https://img.shields.io/badge/Python-3.x-blue)
-![Research](https://img.shields.io/badge/Research-Cryptography-purple)
+![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![Platform](https://img.shields.io/badge/Platform-Kali_Linux-blue)
-![Status](https://img.shields.io/badge/Status-Ongoing-orange)
-![License](https://img.shields.io/badge/License-MIT-green)
+![Research](https://img.shields.io/badge/Research-Cryptography-purple)
+![Status](https://img.shields.io/badge/Experiments-Completed-green)
 
 ## Is RSA-2048 Really Broken?
 
-An independent scientific investigation into RSA cryptography, integer factorisation complexity, artificial intelligence-assisted cryptographic research and quantum computing threats.
+An independent scientific investigation into RSA cryptography,
+integer factorisation, AI-assisted cryptographic research
+and emerging quantum computing threats.
 
-**Researcher:** Rajsegar Alagarathnam  
-**Qualification:** MSc Cyber Security — University of Sunderland  
-**Research commenced:** December 2026
+**Researcher:** Rajsegar Alagarathnam
+**Qualification:** MSc Cyber Security
+**Research Date:** 17 December 2026
 
 ## Research Objectives
 
-- Investigate the mathematical foundations of RSA.
-- Examine the computational complexity of integer factorisation.
-- Benchmark small synthetic integer factorisation experiments.
-- Validate RSA-2048 encryption and decryption.
-- Investigate quantum computing threats to classical cryptography.
-- Explore post-quantum cryptographic migration.
-- Produce reproducible scientific evidence.
-
-## Research Hypothesis
-
-Increasing the size of appropriately selected RSA moduli increases the computational difficulty of classical factorisation. Quantum algorithms potentially change this security assumption, subject to practical hardware limitations.
+- Examine the mathematical foundations of RSA.
+- Measure elementary integer factorisation complexity.
+- Validate RSA-2048 using OAEP with SHA-256.
+- Produce reproducible experimental evidence.
+- Investigate the implications of post-quantum cryptography.
 
 ## Research Environment
 
-- Kali Linux
-- Python 3
-- Cryptography
-- SymPy
-- NumPy
-- Pandas
-- Matplotlib
-- Git and GitHub
+| Component | Specification |
+|---|---|
+| OS | Kali Linux |
+| Processor | AMD Ryzen AI 5 330 |
+| Virtual CPUs | 4 |
+| RAM | 7.7 GiB |
+| Hypervisor | VMware |
+| Python | 3.14.8 |
+| Cryptography | 51.0.1 |
+| Pandas | 3.1.2 |
+| Matplotlib | 3.11.2 |
 
 ## Laboratory Experiments
 
-| Experiment | Description |
-|---|---|
-| Lab 01 | Mathematical foundations of textbook RSA |
-| Lab 02 | Small-integer trial division benchmark |
-| Lab 03 | RSA-2048 encryption and OAEP validation |
-| Lab 04 | Scientific data visualisation |
+| Script | Purpose | Status |
+|---|---|---|
+| 01_rsa_mathematics.py | Textbook RSA validation | Passed |
+| 02_factorisation_benchmark.py | Trial division benchmark | Completed |
+| 03_rsa2048_validation.py | RSA-2048 OAEP validation | Passed |
+| 04_visualise_results.py | Scientific visualisation | Completed |
 
 ## Installation
 
-```bash
-git clone https://github.com//RSA-2048-Security-Research.git
-cd RSA-2048-Security-Research
+Create an isolated Python environment:
 
+```bash
 python3 -m venv venv
 source venv/bin/activate
-
 python -m pip install -r requirements.txt
 ```
 
-## Running the Experiments
+## Reproduce the Experiments
 
 ```bash
 python 01_rsa_mathematics.py
@@ -69,73 +65,110 @@ python 03_rsa2048_validation.py
 python 04_visualise_results.py
 ```
 
-## Mathematical Model
+## Experimental Results
 
-The RSA modulus is calculated as:
+| Integer Size | Operations | Median Time (ms) |
+|---:|---:|---:|
+| 12 bits | 52 | 0.0132 |
+| 20 bits | 1008 | 0.1696 |
+| 27 bits | 10006 | 1.8155 |
+| 34 bits | 100002 | 18.8585 |
 
-`N = p × q`
+The benchmark demonstrated approximately:
 
-Euler's totient:
+- 1,923x increase in divisibility checks.
+- 1,429x increase in measured execution time.
 
-`φ(N) = (p - 1)(q - 1)`
+## Scientific Visualisations
 
-Private exponent:
+### Factorisation Execution Time
 
-`d = e⁻¹ mod φ(N)`
-
-Textbook encryption:
-
-`C = Mᵉ mod N`
-
-Textbook decryption:
-
-`M = Cᵈ mod N`
-
-Production RSA requires secure padding, randomness and implementation practices.
-
-## Experimental Evidence
-
-The repository contains terminal outputs, benchmark datasets and information about the experimental environment.
-
-### Factorisation Complexity
-
-![Factorisation Complexity](graphs/factorisation_complexity.png)
+![Execution Time](graphs/factorisation_complexity.png)
 
 ### Computational Workload
 
 ![Computational Workload](graphs/computational_workload.png)
 
-## Scientific Limitations
+## RSA-2048 Validation
 
-These experiments use small synthetic integers to demonstrate elementary factorisation complexity.
+```text
+RSA-2048 Validation
+-------------------
+Key size: 2048
+Ciphertext bytes: 256
+Ciphertexts different: True
+Decryption successful: True
+All validation tests passed.
+```
 
-Trial division benchmarks cannot establish the practical feasibility of factoring RSA-2048 using advanced classical or quantum algorithms.
+## Experimental Evidence
 
-Successful RSA-2048 encryption and decryption does not constitute proof of cryptographic security or demonstrate a cryptographic break.
+- [Mathematical validation](evidence/01_rsa_mathematics.txt)
+- [Factorisation benchmark](evidence/02_factorisation_benchmark.txt)
+- [RSA-2048 validation](evidence/03_rsa2048_validation.txt)
+- [Research environment](evidence/environment.txt)
+- [Benchmark dataset](benchmark_results.csv)
+
+## Scientific Findings
+
+The experiments demonstrate the mathematical operation
+of RSA and the increasing computational workload of
+trial division for the selected synthetic integers.
+
+RSA-OAEP validation confirms successful encryption
+and decryption using a freshly generated RSA-2048 key.
+
+## Research Limitations
+
+This research does not demonstrate a practical break
+of RSA-2048.
+
+The small-integer benchmark cannot predict the runtime
+of advanced classical or quantum factorisation algorithms.
+
+Successful encryption and decryption do not prove
+cryptographic security.
+
+Timing results may vary due to virtualisation,
+system workload and hardware differences.
 
 ## Scientific References
 
-- Rivest, Shamir and Adleman (1978). A Method for Obtaining Digital Signatures and Public-Key Cryptosystems.
-- Shor (1995). Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. https://arxiv.org/abs/quant-ph/9508027
-- Gidney and Ekerå (2021). How to Factor 2048 Bit RSA Integers in 8 Hours Using 20 Million Noisy Qubits. https://doi.org/10.22331/q-2021-04-15-433
-- Gidney (2025). How to Factor 2048 Bit RSA Integers with Less Than a Million Noisy Qubits. https://arxiv.org/abs/2505.15917
-- RFC 8017 — PKCS #1: RSA Cryptography Specifications. https://www.rfc-editor.org/rfc/rfc8017.html
-- NIST Post-Quantum Cryptography Project. https://csrc.nist.gov/projects/post-quantum-cryptography
+1. Rivest, Shamir and Adleman (1978).
+   A Method for Obtaining Digital Signatures
+   and Public-Key Cryptosystems.
+
+2. Shor (1995).
+   Polynomial-Time Algorithms for Prime Factorization.
+   https://arxiv.org/abs/quant-ph/9508027
+
+3. Gidney and Ekera (2021).
+   How to Factor 2048 Bit RSA Integers in 8 Hours
+   Using 20 Million Noisy Qubits.
+   https://doi.org/10.22331/q-2021-04-15-433
+
+4. Gidney (2025).
+   How to Factor 2048 Bit RSA Integers with Less
+   Than a Million Noisy Qubits.
+   https://arxiv.org/abs/2505.15917
+
+5. RFC 8017 - RSA Cryptography Specifications.
+   https://www.rfc-editor.org/rfc/rfc8017.html
+
+6. NIST Post-Quantum Cryptography Project.
+   https://csrc.nist.gov/projects/post-quantum-cryptography
 
 ## Ethical Research Statement
 
-All experiments are conducted locally using synthetic data and independently generated cryptographic material for educational and scientific purposes.
+All experiments use locally generated cryptographic
+material and synthetic educational data.
 
-## Researcher
+## Author
 
 Rajsegar Alagarathnam
+MSc Cyber Security | Cybersecurity Researcher
 
-- MSc Cyber Security
-- Cybersecurity Researcher
-- Applied Cryptography and Vulnerability Research
+- LinkedIn: https://www.linkedin.com/in/rajsegar-alagarathnam/
+- Medium: https://medium.com/@RajPhantomVector
+- TryHackMe: https://tryhackme.com/p/Rajsegar
 
-[LinkedIn](https://www.linkedin.com/in/rajsegar-alagarathnam/) | [Medium](https://medium.com/@RajPhantomVector) | [TryHackMe](https://tryhackme.com/p/Rajsegar)
-
-## License
-
-MIT License
